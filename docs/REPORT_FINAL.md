@@ -422,7 +422,7 @@ Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan,
 
 ### 7.2 AI use declaration
 
-ChatGPT (OpenAI) helped me understand the paper, debug, and write and polish this work.
-Since I am not a software developer, Claude Code helped me write the code and prepared the report under my direction.
+ChatGPT (OpenAI, 2026a) helped me understand the paper, debug, and write and polish this work.
+Since I am not a software developer, Claude Code (Anthropic, 2026) helped me write the code and prepared the report under my direction.
 I made the main project decisions and reviewed the results. The model evaluated was gpt-6-luna (OpenAI, 2026b).
 The prompts and method are from Yao et al. (2023), used under the MIT licence.
