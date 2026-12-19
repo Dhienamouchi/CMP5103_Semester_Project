@@ -1,0 +1,22 @@
+# Dataset generation protocol. Changing any value changes the dataset; regenerate
+# and re-commit data/ afterwards (see README).
+version: "2.0.0"
+seed: 2024
+target: 24
+number_min: 1
+number_max: 13
+# Explicit policy: may the same value occur more than once in a puzzle (e.g. 3 3 8 8)?
+allow_repeats: true
+num_puzzles: 100
+# Upper bound on random draws, so generation always terminates.
+max_candidates: 5000
+difficulty_metric: distinct_solution_count
+# Stratified sampling: solvable puzzles are binned by solution count (see data/README.md);
+# `count` puzzles are taken from each band. Bands must be contiguous, start at 1, and the
+# last must be open-ended. Counts must sum to num_puzzles.
+bands:
+  - {name: hard,   min_solutions: 1,  max_solutions: 4,    count: 34}
+  - {name: medium, min_solutions: 5,  max_solutions: 12,   count: 33}
+  - {name: easy,   min_solutions: 13, max_solutions: null, count: 33}
+puzzles_path: data/puzzles.json
+manifest_path: data/dataset_manifest.json

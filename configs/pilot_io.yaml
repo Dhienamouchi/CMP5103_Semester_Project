@@ -1,0 +1,10 @@
+# Frozen selection for the 10-puzzle IO pilot: 4 hard, 3 medium, 3 easy.
+# Bands are those of data/dataset_manifest.json (dataset version 2.0.0).
+# The experiment ID is given on the command line, so each new run needs a new one.
+method: io
+repetition: 0
+seed: 0  # a label only: never sent to the API
+puzzles:
+  hard: [puzzle_0011, puzzle_0012, puzzle_0015, puzzle_0016]
+  medium: [puzzle_0001, puzzle_0002, puzzle_0004]
+  easy: [puzzle_0003, puzzle_0005, puzzle_0006]

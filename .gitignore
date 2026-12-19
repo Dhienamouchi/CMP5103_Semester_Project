@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Secrets and private configuration
+.env
+.env.*
+!.env.example
+*.key
+
+# Generated experiment artifacts (directories are kept via .gitkeep)
+outputs/cache/*
+outputs/raw/*
+outputs/processed/*
+!outputs/*/.gitkeep
+
+# Release archives
+*.zip

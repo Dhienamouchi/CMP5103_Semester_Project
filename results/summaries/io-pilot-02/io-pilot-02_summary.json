@@ -1,0 +1,263 @@
+{
+  "experiment_id": "io-pilot-02",
+  "partial": false,
+  "expected": 10,
+  "evaluated": 10,
+  "counts": {
+    "correct": 1,
+    "incorrect": 8,
+    "incomplete": 1,
+    "not_evaluated": 0
+  },
+  "any_candidate_correct": 1,
+  "success_rate_percent": 10.0,
+  "input_tokens": {
+    "mean": 179.0,
+    "puzzles": 10
+  },
+  "output_tokens": {
+    "mean": 45.3,
+    "puzzles": 10
+  },
+  "latency_s": {
+    "mean": 1.088692570000012,
+    "puzzles": 10
+  },
+  "cost_usd": {
+    "total": "0.0004055",
+    "puzzles": 10
+  },
+  "reserved_for_failed_or_unknown_usd": "0",
+  "results": [
+    {
+      "puzzle_id": "puzzle_0011",
+      "numbers": [
+        6,
+        7,
+        7,
+        10
+      ],
+      "answer": "(10 - 6) * (7 - 7 + 6) ",
+      "outcome": "incorrect",
+      "error": "wrong_numbers",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 23,
+      "reasoning_tokens": 0,
+      "latency_s": 2.361887700000352,
+      "cost_usd": "0.0000294",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0012",
+      "numbers": [
+        4,
+        4,
+        4,
+        7
+      ],
+      "answer": "(7 - 4 / 4) * 4 ",
+      "outcome": "correct",
+      "error": null,
+      "finish_reason": "stop",
+      "any_candidate_correct": true,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 19,
+      "reasoning_tokens": 0,
+      "latency_s": 0.6808779000002687,
+      "cost_usd": "0.0000274",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0015",
+      "numbers": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "answer": "(10 - 6) * (7 - 2) + 4 ",
+      "outcome": "incorrect",
+      "error": "wrong_numbers",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 23,
+      "reasoning_tokens": 0,
+      "latency_s": 2.724634199999855,
+      "cost_usd": "0.0000294",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0016",
+      "numbers": [
+        4,
+        10,
+        11,
+        13
+      ],
+      "answer": "(13 - 10) * (11 - 4) ",
+      "outcome": "incorrect",
+      "error": "wrong_value",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_tokens": 0,
+      "latency_s": 0.6082461999999396,
+      "cost_usd": "0.0000279",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0001",
+      "numbers": [
+        3,
+        8,
+        10,
+        12
+      ],
+      "answer": "a valid solution is **(12 - 8) * (10 - 3) ",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 105,
+      "reasoning_tokens": 0,
+      "latency_s": 1.0282350999996197,
+      "cost_usd": "0.0000704",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0002",
+      "numbers": [
+        4,
+        5,
+        7,
+        12
+      ],
+      "answer": null,
+      "outcome": "incomplete",
+      "error": null,
+      "finish_reason": "length",
+      "any_candidate_correct": null,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 128,
+      "reasoning_tokens": 0,
+      "latency_s": 0.9252490999997462,
+      "cost_usd": "0.0000819",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0004",
+      "numbers": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "answer": "(7 - 6) * 8 * 9 ",
+      "outcome": "incorrect",
+      "error": "wrong_value",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 19,
+      "reasoning_tokens": 0,
+      "latency_s": 0.48622300000033647,
+      "cost_usd": "0.0000274",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0003",
+      "numbers": [
+        4,
+        9,
+        11,
+        12
+      ],
+      "answer": "(12 - 4) * (11 - 9) ",
+      "outcome": "incorrect",
+      "error": "wrong_value",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_tokens": 0,
+      "latency_s": 0.5706688000000213,
+      "cost_usd": "0.0000279",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0005",
+      "numbers": [
+        4,
+        5,
+        10,
+        12
+      ],
+      "answer": "that also introduces extra numbers.",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 73,
+      "reasoning_tokens": 0,
+      "latency_s": 0.740904600000249,
+      "cost_usd": "0.0000544",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0006",
+      "numbers": [
+        6,
+        9,
+        9,
+        12
+      ],
+      "answer": "(12 - 6) * (9 - 9 / 9) ",
+      "outcome": "incorrect",
+      "error": "wrong_numbers",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 179,
+      "cached_tokens": 0,
+      "output_tokens": 23,
+      "reasoning_tokens": 0,
+      "latency_s": 0.7599990999997317,
+      "cost_usd": "0.0000294",
+      "reserved_usd": "0"
+    }
+  ]
+}

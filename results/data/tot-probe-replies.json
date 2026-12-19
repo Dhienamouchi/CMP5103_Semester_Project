@@ -1,0 +1,82 @@
+[
+ {
+  "experiment_id": "tot-probe-01",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:12:51.647717+00:00",
+  "request_id": "1a0392fbc5e837544ca88397a8182b2e9d77f5997b12454b6bd34581c28de9c3",
+  "kind": "propose",
+  "state": "",
+  "sample_index": 0,
+  "text": "Possible next steps:\n4 + 4 = 8 (left: 4 7 8)\n4 − 4 = 0 (left: 0 4 7)\n4 × 4 = 16 (left: 4 7 16)\n4 ÷ 4 = 1 (left: 1 4 7)\n7 + 4 = 11 (left: 4 4 11)\n7 − 4 = 3 (left: 3 4 4)\n7 × 4 = 28 (left: 4 4 28)\n7 ÷ 4 = 1.75 (left: 1.75 4 4)"
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:20.279375+00:00",
+  "request_id": "4c25db21144855c1af020c154f07dcebe5834f0d12941d1d2d21ddbf3e987d93",
+  "kind": "propose",
+  "state": "",
+  "sample_index": 0,
+  "text": "Possible next steps:\n4 + 4 = 8 (left: 4 7 8)\n4 * 4 = 16 (left: 4 7 16)\n4 - 4 = 0 (left: 0 4 7)\n4 / 4 = 1 (left: 1 4 7)\n7 + 4 = 11 (left: 4 4 11)\n7 - 4 = 3 (left: 3 4 4)\n7 * 4 = 28 (left: 4 4 28)\n7 / 4 = 1.75 (left: 1.75 4 4)"
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:20.874958+00:00",
+  "request_id": "a3e8ea4ca1e61c8f43a91e70606936004ebf61957dda4ba5f7dc46bbab2585a9",
+  "kind": "value",
+  "state": "Possible next steps:",
+  "sample_index": 0,
+  "text": "(7 - 4) * 4 * 2 = 24\n\nBut 2 is not an input number, so **impossible**."
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:21.682735+00:00",
+  "request_id": "a6af36335ab2113945f3318b2546b7596fea9ae71d9b5379c80f95619bf2f4fc",
+  "kind": "value",
+  "state": "Possible next steps:",
+  "sample_index": 1,
+  "text": "sure"
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:22.195653+00:00",
+  "request_id": "f0fefbbdbc3fef53ff3a8d6b6a7c2bd9a45630db37b6643d667803655276579c",
+  "kind": "value",
+  "state": "Possible next steps:",
+  "sample_index": 2,
+  "text": "(4 + 4) * (7 - 4) = 24"
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:22.604673+00:00",
+  "request_id": "c7f61601bc56f6e42fe2ba81cf67c90c08c9a189388b7e33d3fd267e5fe244eb",
+  "kind": "value",
+  "state": "4 + 4 = 8 (left: 4 7 8)",
+  "sample_index": 0,
+  "text": "(7 − 4) × 8 = 3 × 8 = 24  \n**sure**"
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:31.028866+00:00",
+  "request_id": "ed6a28eb1b7cc3567a3c80fd94ac82b5288651231d1d949591658d77223d5e42",
+  "kind": "value",
+  "state": "4 + 4 = 8 (left: 4 7 8)",
+  "sample_index": 1,
+  "text": "For **4, 7, 8**, you can reach 24:\n\n\\[\n(7 - 4) \\times 8 = 3 \\times 8 = 24\n\\]\n\n**sure**"
+ },
+ {
+  "experiment_id": "tot-probe-02",
+  "puzzle_id": "puzzle_0012",
+  "timestamp": "2026-12-19T16:13:33.082126+00:00",
+  "request_id": "3ee491ee2c05d0808f79c8f88e94c560a97e557645a3618415258c7805cd184a",
+  "kind": "value",
+  "state": "4 + 4 = 8 (left: 4 7 8)",
+  "sample_index": 2,
+  "text": "For **4, 7, 8**, it’s **sure**:\n\n\\[\n(7 - 4) \\times 8 = 24\n\\]"
+ }
+]

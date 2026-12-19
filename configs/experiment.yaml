@@ -1,0 +1,16 @@
+# Experiment metadata. experiment_id and prompt_version stay unset until experiments are designed.
+experiment_id: null
+prompt_version: null
+methods: [io, cot, cot_sc, tot_bfs]
+# Pilot: cheap sanity run. Main: independent repetitions (distinct seeds) wherever the method
+# is stochastic (sampling at temperature > 0), so variance can be reported.
+pilot:
+  repetitions: 1
+main:
+  repetitions: 3
+seed: 0
+dataset_path: data/puzzles.json
+cache_dir: outputs/cache
+raw_dir: outputs/raw
+processed_dir: outputs/processed
+cost_log_path: outputs/raw/cost_log.jsonl

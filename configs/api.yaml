@@ -1,0 +1,21 @@
+# Provider settings. Responses API endpoint: <base_url>/responses (via the official SDK).
+provider: openai
+base_url: https://api.openai.com/v1
+model: gpt-6-luna
+# Sent as reasoning.effort. When set, the adapter omits `temperature` (reasoning models);
+# set to null to send `temperature` instead.
+reasoning_effort: medium
+temperature: 0.0
+# Implicit prompt caching with a 30-minute TTL (sent as prompt_cache_options). Cache writes
+# are billed at the 30-minute write rate; the budget guard reserves for it. 12h is not enabled.
+prompt_cache_ttl: 30m
+# Includes reasoning tokens for reasoning models, so keep generous headroom.
+max_output_tokens: 2048
+# Upper bound used for worst-case cost estimates; larger requests are rejected.
+max_input_tokens: 2000
+max_retries: 2
+retry_backoff_s: 1.0
+timeout_s: 60.0
+budget:
+  max_budget_usd: 10.0        # absolute project ceiling
+  safety_threshold_usd: 8.0   # requests are blocked beyond this; must be <= ceiling

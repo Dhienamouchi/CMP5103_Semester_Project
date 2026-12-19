@@ -1,0 +1,12 @@
+* text=auto
+*.json text eol=lf
+*.yaml text eol=lf
+
+# experiment data: keep bytes so results/SHA256SUMS stays valid
+results/data/* -text
+results/SHA256SUMS text eol=lf
+
+*.pdf binary
+docs/figures/*.svg text eol=lf
+docs/*.md text eol=lf
+results/*.md text eol=lf

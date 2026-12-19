@@ -1,0 +1,263 @@
+{
+  "experiment_id": "cot-01",
+  "partial": true,
+  "expected": 10,
+  "evaluated": 7,
+  "counts": {
+    "correct": 1,
+    "incorrect": 6,
+    "incomplete": 0,
+    "not_evaluated": 3
+  },
+  "any_candidate_correct": 1,
+  "success_rate_percent": 14.285714285714286,
+  "input_tokens": {
+    "mean": 436.0,
+    "puzzles": 7
+  },
+  "output_tokens": {
+    "mean": 122.14285714285714,
+    "puzzles": 7
+  },
+  "latency_s": {
+    "mean": 0.9365515857143042,
+    "puzzles": 7
+  },
+  "cost_usd": {
+    "total": "0.0007327",
+    "puzzles": 7
+  },
+  "reserved_for_failed_or_unknown_usd": "0.014",
+  "results": [
+    {
+      "puzzle_id": "puzzle_0011",
+      "numbers": [
+        6,
+        7,
+        7,
+        10
+      ],
+      "answer": "**(10 - 7) * (7 + 1) ",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 131,
+      "reasoning_tokens": 0,
+      "latency_s": 1.0399302000000716,
+      "cost_usd": "0.0001091",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0012",
+      "numbers": [
+        4,
+        4,
+        4,
+        7
+      ],
+      "answer": "(4 + 4) * (7 - 4) ",
+      "outcome": "correct",
+      "error": null,
+      "finish_reason": "stop",
+      "any_candidate_correct": true,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 69,
+      "reasoning_tokens": 0,
+      "latency_s": 0.8328179000000091,
+      "cost_usd": "0.0000781",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0015",
+      "numbers": [
+        2,
+        6,
+        7,
+        10
+      ],
+      "answer": "**(7 \u2212 2) \u00d7 (10 \u2212 6) + (10 \u2212 6)** ",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 1,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 83,
+      "reasoning_tokens": 0,
+      "latency_s": 0.6619986000000608,
+      "cost_usd": "0.0000851",
+      "reserved_usd": "0"
+    },
+    {
+      "puzzle_id": "puzzle_0016",
+      "numbers": [
+        4,
+        10,
+        11,
+        13
+      ],
+      "answer": "i can\u2019t find a valid solution for these numbers.",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 3,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 153,
+      "reasoning_tokens": 0,
+      "latency_s": 0.985823900000014,
+      "cost_usd": "0.0001201",
+      "reserved_usd": "0.002"
+    },
+    {
+      "puzzle_id": "puzzle_0001",
+      "numbers": [
+        3,
+        8,
+        10,
+        12
+      ],
+      "answer": null,
+      "outcome": "not_evaluated",
+      "error": null,
+      "finish_reason": null,
+      "any_candidate_correct": null,
+      "attempts": 3,
+      "ledger_missing": false,
+      "input_tokens": null,
+      "cached_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "latency_s": null,
+      "cost_usd": null,
+      "reserved_usd": "0.003"
+    },
+    {
+      "puzzle_id": "puzzle_0002",
+      "numbers": [
+        4,
+        5,
+        7,
+        12
+      ],
+      "answer": "actually, this set cannot make 24 using the given operations.",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 2,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 129,
+      "reasoning_tokens": 0,
+      "latency_s": 1.0352333000000726,
+      "cost_usd": "0.0001081",
+      "reserved_usd": "0.001"
+    },
+    {
+      "puzzle_id": "puzzle_0004",
+      "numbers": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "answer": null,
+      "outcome": "not_evaluated",
+      "error": null,
+      "finish_reason": null,
+      "any_candidate_correct": null,
+      "attempts": 3,
+      "ledger_missing": false,
+      "input_tokens": null,
+      "cached_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "latency_s": null,
+      "cost_usd": null,
+      "reserved_usd": "0.003"
+    },
+    {
+      "puzzle_id": "puzzle_0003",
+      "numbers": [
+        4,
+        9,
+        11,
+        12
+      ],
+      "answer": "no solution found.",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 2,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 100,
+      "reasoning_tokens": 0,
+      "latency_s": 0.79642449999983,
+      "cost_usd": "0.0000936",
+      "reserved_usd": "0.001"
+    },
+    {
+      "puzzle_id": "puzzle_0005",
+      "numbers": [
+        4,
+        5,
+        10,
+        12
+      ],
+      "answer": null,
+      "outcome": "not_evaluated",
+      "error": null,
+      "finish_reason": null,
+      "any_candidate_correct": null,
+      "attempts": 3,
+      "ledger_missing": false,
+      "input_tokens": null,
+      "cached_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "latency_s": null,
+      "cost_usd": null,
+      "reserved_usd": "0.003"
+    },
+    {
+      "puzzle_id": "puzzle_0006",
+      "numbers": [
+        6,
+        9,
+        9,
+        12
+      ],
+      "answer": "this does not reach 24. **no solution exists** using each number once with only +, \u2212, \u00d7, and \u00f7.",
+      "outcome": "incorrect",
+      "error": "syntax",
+      "finish_reason": "stop",
+      "any_candidate_correct": false,
+      "attempts": 2,
+      "ledger_missing": false,
+      "input_tokens": 436,
+      "cached_tokens": 0,
+      "output_tokens": 190,
+      "reasoning_tokens": 0,
+      "latency_s": 1.203632700000071,
+      "cost_usd": "0.0001386",
+      "reserved_usd": "0.001"
+    }
+  ]
+}

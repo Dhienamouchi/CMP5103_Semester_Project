@@ -1,0 +1,18 @@
+# Versioned pricing table (USD per million tokens, Standard API tier).
+# Verified 2026-12-18 against OpenAI's official GPT-6 Luna model page and pricing page.
+# Re-check before the main runs if the date is stale: the budget guard trusts these numbers.
+version: 3
+currency: USD
+models:
+  - provider: openai
+    model: gpt-6-luna
+    input_usd_per_million_tokens: 0.10
+    output_usd_per_million_tokens: 0.50
+    # Prompt-caching rates (Standard, prompts up to 272K tokens). Used by compute_cost():
+    # ordinary = input - cached - cache_write; writes are billed per TTL component.
+    cached_input_usd_per_million_tokens: 0.01
+    cache_write_30min_usd_per_million_tokens: 0.125
+    cache_write_12h_usd_per_million_tokens: 0.25
+    verified_on: "2026-12-18"
+    source_url: https://developers.openai.com/api/docs/pricing
+    model_docs_url: https://developers.openai.com/api/docs/models/gpt-6-luna.md

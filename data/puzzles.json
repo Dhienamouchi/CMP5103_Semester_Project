@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "puzzle_0001",
+    "numbers": [
+      3,
+      8,
+      10,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0002",
+    "numbers": [
+      4,
+      5,
+      7,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0003",
+    "numbers": [
+      4,
+      9,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0004",
+    "numbers": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0005",
+    "numbers": [
+      4,
+      5,
+      10,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0006",
+    "numbers": [
+      6,
+      9,
+      9,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0007",
+    "numbers": [
+      3,
+      9,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0008",
+    "numbers": [
+      1,
+      4,
+      7,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0009",
+    "numbers": [
+      6,
+      7,
+      8,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0010",
+    "numbers": [
+      2,
+      3,
+      12,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0011",
+    "numbers": [
+      6,
+      7,
+      7,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0012",
+    "numbers": [
+      4,
+      4,
+      4,
+      7
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0013",
+    "numbers": [
+      1,
+      5,
+      6,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0014",
+    "numbers": [
+      10,
+      12,
+      13,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0015",
+    "numbers": [
+      2,
+      6,
+      7,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0016",
+    "numbers": [
+      4,
+      10,
+      11,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0017",
+    "numbers": [
+      3,
+      4,
+      6,
+      8
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0018",
+    "numbers": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0019",
+    "numbers": [
+      3,
+      5,
+      7,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0020",
+    "numbers": [
+      6,
+      6,
+      10,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0021",
+    "numbers": [
+      3,
+      8,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0022",
+    "numbers": [
+      3,
+      6,
+      12,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0023",
+    "numbers": [
+      2,
+      4,
+      10,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0024",
+    "numbers": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0025",
+    "numbers": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0026",
+    "numbers": [
+      2,
+      4,
+      4,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0027",
+    "numbers": [
+      4,
+      5,
+      8,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0028",
+    "numbers": [
+      4,
+      7,
+      7,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0029",
+    "numbers": [
+      3,
+      10,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0030",
+    "numbers": [
+      2,
+      5,
+      8,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0031",
+    "numbers": [
+      4,
+      4,
+      7,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0032",
+    "numbers": [
+      3,
+      4,
+      6,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0033",
+    "numbers": [
+      6,
+      12,
+      13,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0034",
+    "numbers": [
+      1,
+      2,
+      2,
+      4
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0035",
+    "numbers": [
+      3,
+      4,
+      9,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0036",
+    "numbers": [
+      2,
+      3,
+      9,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0037",
+    "numbers": [
+      2,
+      3,
+      3,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0038",
+    "numbers": [
+      2,
+      3,
+      10,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0039",
+    "numbers": [
+      9,
+      10,
+      10,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0040",
+    "numbers": [
+      1,
+      2,
+      10,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0041",
+    "numbers": [
+      3,
+      9,
+      9,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0042",
+    "numbers": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0043",
+    "numbers": [
+      4,
+      4,
+      10,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0044",
+    "numbers": [
+      3,
+      4,
+      8,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0045",
+    "numbers": [
+      5,
+      6,
+      8,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0046",
+    "numbers": [
+      8,
+      8,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0047",
+    "numbers": [
+      3,
+      3,
+      4,
+      5
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0048",
+    "numbers": [
+      1,
+      6,
+      8,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0049",
+    "numbers": [
+      1,
+      2,
+      6,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0050",
+    "numbers": [
+      1,
+      4,
+      7,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0051",
+    "numbers": [
+      1,
+      7,
+      9,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0052",
+    "numbers": [
+      1,
+      6,
+      6,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0053",
+    "numbers": [
+      2,
+      3,
+      4,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0054",
+    "numbers": [
+      2,
+      3,
+      7,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0055",
+    "numbers": [
+      1,
+      3,
+      5,
+      6
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0056",
+    "numbers": [
+      3,
+      5,
+      6,
+      8
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0057",
+    "numbers": [
+      7,
+      8,
+      8,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0058",
+    "numbers": [
+      1,
+      3,
+      6,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0059",
+    "numbers": [
+      2,
+      2,
+      6,
+      7
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0060",
+    "numbers": [
+      1,
+      2,
+      7,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0061",
+    "numbers": [
+      1,
+      4,
+      5,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0062",
+    "numbers": [
+      2,
+      6,
+      9,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0063",
+    "numbers": [
+      3,
+      4,
+      10,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0064",
+    "numbers": [
+      2,
+      2,
+      7,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0065",
+    "numbers": [
+      5,
+      7,
+      12,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0066",
+    "numbers": [
+      3,
+      4,
+      9,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0067",
+    "numbers": [
+      1,
+      2,
+      4,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0068",
+    "numbers": [
+      7,
+      7,
+      9,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0069",
+    "numbers": [
+      2,
+      7,
+      8,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0070",
+    "numbers": [
+      5,
+      6,
+      7,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0071",
+    "numbers": [
+      4,
+      6,
+      13,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0072",
+    "numbers": [
+      7,
+      8,
+      10,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0073",
+    "numbers": [
+      5,
+      5,
+      11,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0074",
+    "numbers": [
+      4,
+      8,
+      9,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0075",
+    "numbers": [
+      1,
+      5,
+      7,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0076",
+    "numbers": [
+      4,
+      5,
+      7,
+      9
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0077",
+    "numbers": [
+      3,
+      5,
+      6,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0078",
+    "numbers": [
+      3,
+      9,
+      12,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0079",
+    "numbers": [
+      2,
+      4,
+      9,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0080",
+    "numbers": [
+      5,
+      5,
+      8,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0081",
+    "numbers": [
+      4,
+      7,
+      9,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0082",
+    "numbers": [
+      3,
+      5,
+      8,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0083",
+    "numbers": [
+      1,
+      6,
+      10,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0084",
+    "numbers": [
+      2,
+      7,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0085",
+    "numbers": [
+      2,
+      3,
+      12,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0086",
+    "numbers": [
+      5,
+      9,
+      11,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0087",
+    "numbers": [
+      3,
+      5,
+      10,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0088",
+    "numbers": [
+      7,
+      10,
+      11,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0089",
+    "numbers": [
+      2,
+      4,
+      10,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0090",
+    "numbers": [
+      3,
+      4,
+      5,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0091",
+    "numbers": [
+      3,
+      7,
+      12,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0092",
+    "numbers": [
+      6,
+      7,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0093",
+    "numbers": [
+      4,
+      6,
+      9,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0094",
+    "numbers": [
+      1,
+      5,
+      7,
+      10
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0095",
+    "numbers": [
+      3,
+      4,
+      9,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0096",
+    "numbers": [
+      3,
+      4,
+      11,
+      12
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0097",
+    "numbers": [
+      1,
+      3,
+      7,
+      8
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0098",
+    "numbers": [
+      1,
+      3,
+      5,
+      11
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0099",
+    "numbers": [
+      1,
+      5,
+      7,
+      13
+    ],
+    "target": 24
+  },
+  {
+    "id": "puzzle_0100",
+    "numbers": [
+      1,
+      4,
+      10,
+      11
+    ],
+    "target": 24
+  }
+]
