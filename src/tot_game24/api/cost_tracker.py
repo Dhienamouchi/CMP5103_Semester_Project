@@ -162,6 +162,13 @@ class CostRecord:
     usage_breakdown_available: bool | None = None  # None for cache hits / errors
     usage_note: str | None = None                  # why usage is unavailable (for errors: the sanitized error)
     charge_basis: str | None = None  # provider_reported | estimated_from_usage | reserved_worst_case | cache_hit
+    # --- failed requests only (None = not available); request_id above is our cache key
+    http_status: int | None = None
+    error_class: str | None = None   # SDK exception class name
+    error_type: str | None = None
+    error_code: str | None = None
+    error_param: str | None = None
+    provider_request_id: str | None = None  # the provider's x-request-id
     timestamp: str = ""
 
     @property

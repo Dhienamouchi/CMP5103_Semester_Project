@@ -414,3 +414,89 @@ def test_rate_limit_message_redacted_and_daily_quota_not_retried(make, request_,
     with pytest.raises(ProviderError) as info:
         client.complete(request_(), CTX)
     assert limit in str(info.value) and "SECRET123" not in str(info.value) and len(sdk.calls) == calls
+
+
+# --- structured error fields -----------------------------------------------------------------
+
+ERROR_FIELDS = ("http_status", "error_class", "error_type", "error_code", "error_param",
+                "provider_request_id")
+
+
+def error_fields(record):
+    return tuple(getattr(record, name) for name in ERROR_FIELDS)
+
+
+def test_error_fields_recorded_and_survive_reload(make, request_):
+    client, _ = make([bad_request()])
+    with pytest.raises(ProviderError):
+        client.complete(request_(), CTX)
+    (record,) = client.tracker.records
+    assert error_fields(record) == (400, "BadRequestError", "invalid_request_error", "invalid_response",
+                                    "input", "req_123")
+    assert record.charge_basis == "reserved_worst_case" and record.charge == record.reserved_max_cost_usd
+    assert record.request_id != record.provider_request_id  # cache key vs the provider's ID
+    assert CostTracker(client.tracker.path).records == [record]
+
+
+def test_error_fields_are_redacted(make, request_):
+    body = {name: f"{FAKE_KEY} proj_SECRET" for name in ("code", "type", "param", "message")}
+    err = openai.BadRequestError("raw", body=body, response=httpx2.Response(
+        400, request=REQ, headers={"x-request-id": "org-SECRET"}))
+    client, _ = make([err])
+    with pytest.raises(ProviderError) as info:
+        client.complete(request_(), CTX)
+    stored = client.tracker.path.read_text(encoding="utf-8") + str(info.value)
+    assert "[redacted]" in stored and "SECRET" not in stored and FAKE_KEY not in stored
+
+
+def test_connection_error_has_no_http_fields(make, request_):
+    client, _ = make([openai.APIConnectionError(request=REQ)] * 3)
+    with pytest.raises(ProviderError):
+        client.complete(request_(), CTX)
+    for record in client.tracker.records:
+        assert error_fields(record) == (None, "APIConnectionError", None, None, None, None)
+        assert record.usage_note and record.charge_basis == "reserved_worst_case"
+
+
+def test_failed_status_keeps_available_details(make, request_):
+    failed = resp(status="failed", error=NS(
+        code="server_error", message=f"Boom for {FAKE_KEY}, Bearer abc.def"))
+    failed._request_id = "req_9"
+    client, _ = make([failed] * 3)
+    with pytest.raises(ProviderError):
+        client.complete(request_(), CTX)
+    record = client.tracker.records[0]
+    assert error_fields(record) == (None, None, None, "server_error", None, "req_9")
+    for part in ("[server_error]", "response_id=resp_1", "request_id=req_9", "Boom"):
+        assert part in record.usage_note
+    assert FAKE_KEY not in record.usage_note and "abc.def" not in record.usage_note
+    assert record.charge_basis == "reserved_worst_case"
+
+
+def test_failed_status_without_error_object(make, request_):
+    client, _ = make([resp(status="cancelled")])
+    with pytest.raises(ProviderError, match=r"'cancelled' \[unknown\]"):
+        client.complete(request_(), CTX)
+    (record,) = client.tracker.records
+    assert record.error_code is None and record.provider_request_id is None
+
+
+def test_old_ledger_lines_still_load(tmp_path):
+    """The committed ledger predates the error fields; io-pilot-01 must read back unchanged."""
+    ledger = tmp_path / "ledger.jsonl"
+    shutil.copy(ROOT / "results" / "data" / "cost_log.jsonl", ledger)
+    old = [r for r in CostTracker(ledger).records if r.experiment_id == "io-pilot-01"]
+    failed = next(r for r in old if r.status == "error")
+    assert failed.puzzle_id == "puzzle_0015" and failed.usage_note is None and failed.charge_basis is None
+    assert error_fields(failed) == (None,) * 6 and failed.charge == Decimal("0.000314")
+
+
+def test_configured_key_is_redacted_even_without_a_known_prefix(make, request_):
+    secret = "plainsecret123"
+    body = {"code": secret, "message": f"bad value {secret}"}
+    client, sdk = make([openai.BadRequestError("raw", body=body,
+                                               response=httpx2.Response(400, request=REQ))])
+    sdk.api_key = secret
+    with pytest.raises(ProviderError) as info:
+        client.complete(request_(), CTX)
+    assert secret not in str(info.value) + client.tracker.path.read_text(encoding="utf-8")

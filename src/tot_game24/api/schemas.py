@@ -79,8 +79,15 @@ class CallContext:
 class ProviderError(RuntimeError):
     """Raised by provider adapters for failed requests (network, HTTP, rate limit...).
     `retryable=False` marks errors a retry cannot fix (bad credentials, invalid request, quota).
-    Messages must never contain credentials."""
+    Messages and diagnostic fields must never contain credentials."""
 
-    def __init__(self, message: str, retryable: bool = True):
+    def __init__(self, message: str, retryable: bool = True, *, http_status: int | None = None,
+                 error_class: str | None = None, error_type: str | None = None,
+                 error_code: str | None = None, error_param: str | None = None,
+                 provider_request_id: str | None = None):
         super().__init__(message)
         self.retryable = retryable
+        # Keys match the CostRecord fields of the same names.
+        self.diagnostics = dict(http_status=http_status, error_class=error_class, error_type=error_type,
+                                error_code=error_code, error_param=error_param,
+                                provider_request_id=provider_request_id)

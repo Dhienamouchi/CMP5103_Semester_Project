@@ -35,6 +35,15 @@ def load_api_key(env_file: str | Path = ".env") -> str:
     return key.strip()
 
 
+def _clean(value: Any, secret: str | None) -> str | None:
+    """Redacted, length-capped copy of a provider-supplied string; None for anything else."""
+    if not isinstance(value, str):
+        return None
+    if secret:
+        value = value.replace(secret, "[redacted]")
+    return re.sub(r"(sk-|org-|proj_|Bearer\s+)[^\s'\",;]*", "[redacted]", value)[:500]
+
+
 def _details(err: openai.OpenAIError, secret: str | None) -> str:
     """type/param/request ID of an API error, plus the message of request and rate-limit
     errors (400/404/422/429) only: authentication messages can quote key fragments. Redacted and length-capped."""
@@ -43,10 +52,7 @@ def _details(err: openai.OpenAIError, secret: str | None) -> str:
     body = getattr(err, "body", None)
     if getattr(err, "status_code", None) in (400, 404, 422, 429) and isinstance(body, dict):
         parts.append(f"message={body.get('message')}")
-    text = "; ".join(parts)
-    if secret:
-        text = text.replace(secret, "[redacted]")
-    return re.sub(r"(sk-|org-|proj_|Bearer\s+)[^\s'\",;]*", "[redacted]", text)[:500]
+    return _clean("; ".join(parts), secret)
 
 
 def _safe_error(err: openai.OpenAIError, secret: str | None = None) -> ProviderError:
@@ -55,7 +61,8 @@ def _safe_error(err: openai.OpenAIError, secret: str | None = None) -> ProviderE
     code = getattr(err, "code", None)
     msg = f"OpenAI request failed: {type(err).__name__}"
     msg += f" (HTTP {status})" if status else ""
-    msg += f" [{code}]" if isinstance(code, str) else ""
+    safe_code = _clean(code, secret)
+    msg += f" [{safe_code}]" if safe_code is not None else ""
     if isinstance(err, openai.APIConnectionError):  # includes timeouts
         retryable = True
     elif isinstance(err, openai.RateLimitError):
@@ -67,7 +74,12 @@ def _safe_error(err: openai.OpenAIError, secret: str | None = None) -> ProviderE
     details = _details(err, secret)
     if "requests per day" in details:  # a daily quota will not clear within any backoff
         retryable = False
-    return ProviderError(f"{msg} {{{details}}}" if details else msg, retryable)
+    return ProviderError(
+        f"{msg} {{{details}}}" if details else msg, retryable,
+        http_status=status, error_class=type(err).__name__, error_code=safe_code,
+        error_type=_clean(getattr(err, "type", None), secret),
+        error_param=_clean(getattr(err, "param", None), secret),
+        provider_request_id=_clean(getattr(err, "request_id", None), secret))
 
 
 def _get(obj: Any, name: str, default: Any = None) -> Any:
@@ -129,15 +141,22 @@ class OpenAIClient(LLMClient):
             r = self._sdk.responses.create(**kwargs)
         except openai.OpenAIError as e:
             raise _safe_error(e, getattr(self._sdk, "api_key", None)) from None  # from None: drop the original (may hold key text)
-        return self._to_response(r)
+        return self._to_response(r, getattr(self._sdk, "api_key", None))
 
     @staticmethod
-    def _to_response(r: Any) -> LLMResponse:
+    def _to_response(r: Any, secret: str | None = None) -> LLMResponse:
         status = _get(r, "status", "completed")
         if status == "failed" or status in ("cancelled", "queued", "in_progress"):
             err = _get(r, "error")
-            code = _get(err, "code", "unknown") if err is not None else "unknown"
-            raise ProviderError(f"OpenAI response status '{status}' [{code}]", retryable=status == "failed")
+            code = _clean(_get(err, "code"), secret)
+            request_id = _clean(_get(r, "_request_id"), secret)  # SDK attribute for x-request-id
+            parts = [f"{name}={value}" for name, value in
+                     (("response_id", _get(r, "id")), ("request_id", request_id),
+                      ("message", _get(err, "message"))) if value]
+            details = _clean("; ".join(parts), secret)
+            msg = f"OpenAI response status '{status}' [{code or 'unknown'}]"
+            raise ProviderError(f"{msg} {{{details}}}" if details else msg, retryable=status == "failed",
+                                error_code=code, provider_request_id=request_id)
         u = _get(r, "usage")
         usage = None if u is None else _parse_usage(u)
         text = _get(r, "output_text", "")

@@ -77,7 +77,8 @@ class LLMClient(ABC):
             except ProviderError as err:
                 self.tracker.record(CostRecord(**base, status="error", cache_hit=False, attempt=attempt,
                                                reserved_max_cost_usd=worst, usage_note=str(err),
-                                               latency_s=self._clock() - start))
+                                               latency_s=self._clock() - start,
+                                               charge_basis="reserved_worst_case", **err.diagnostics))
                 if attempt == self.cfg.max_retries or not err.retryable:
                     raise
                 self._sleep(self.cfg.retry_backoff_s * 2 ** attempt)
