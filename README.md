@@ -14,6 +14,21 @@ Reproduce and study Tree of Thoughts with BFS on Game of 24 under a total API bu
 
 [docs/REPORT.md](docs/REPORT.md) is an earlier, superseded draft; the PDF above is the submitted report.
 
+## Models
+
+The project can run with more than one model. Pick one in the browser dashboard, ToT Lab,
+on the [`experiment-ui` branch](https://github.com/Dhienamouchi/CMP5103_Semester_Project/tree/experiment-ui) (the DeepSeek configs are there too):
+
+| Model | Provider | Key in `.env` | Config |
+|---|---|---|---|
+| `gpt-6-luna` (default; the only model in the report) | OpenAI | `OPENAI_API_KEY` | `configs/api.yaml` |
+| `deepseek-flash` | DeepSeek | `DEEPSEEK_API_KEY` | `configs/api_deepseek.yaml` |
+| `deepseek-v4-pro` | DeepSeek | `DEEPSEEK_API_KEY` | `configs/api_deepseek_pro.yaml` |
+
+To add another model from one of these providers, add a `configs/api_<name>.yaml` and its price in
+`configs/pricing.yaml`. Other providers work only if they offer an OpenAI-compatible Responses API, and need their
+key variable added in `openai_adapter.py`. The command line uses `configs/api.yaml` only.
+
 ## Reproduce the report (offline, no API key)
 
 PowerShell, Python 3.11+:

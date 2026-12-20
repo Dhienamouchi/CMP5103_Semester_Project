@@ -203,6 +203,20 @@ tot-game24 pilot-io --method cot --experiment-id cot-run-01 --confirm
 tot-game24 pilot-io --method tot_bfs --breadth 5 --experiment-id tot-b5-01 --confirm
 ```
 
+**Testing the project in a browser (optional).** The `experiment-ui` branch adds a local dashboard,
+ToT Lab, to start experiments, follow them live and browse their results. It was added after the
+experiments, and no result in this report comes from it. It can also run DeepSeek models; the results
+here are for gpt-6-luna only. After the setup above:
+
+```powershell
+git switch experiment-ui
+python -m pip install --require-hashes -r requirements.lock
+python -m tot_game24.web             # then open http://127.0.0.1:8000
+```
+
+Browsing sends nothing; starting an experiment sends paid requests with the key in `.env`. It shows
+runs made on your own machine, so a fresh clone starts empty.
+
 ## 4. Results
 
 ### 4.1 Accuracy
