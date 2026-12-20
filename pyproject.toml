@@ -15,8 +15,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+ui = [
+    "fastapi==0.168.3",
+    "uvicorn==0.58.0",
+]
 dev = [
     "pytest==9.2.0",
+    "fastapi==0.168.3",  # dashboard tests
+    "uvicorn==0.58.0",
 ]
 
 [project.scripts]
@@ -24,6 +30,9 @@ tot-game24 = "tot_game24.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"tot_game24.web" = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

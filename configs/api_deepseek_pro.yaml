@@ -1,0 +1,21 @@
+# DeepSeek settings, selectable in the dashboard. provider "openai" selects the Responses API adapter.
+# Key: DEEPSEEK_API_KEY. Provider settings. Responses API endpoint: <base_url>/responses (via the official SDK).
+provider: openai
+base_url: https://api.deepseek.com
+model: deepseek-v4-pro
+# Sent as reasoning.effort. When set, the adapter omits `temperature` (reasoning models);
+# set to null to send `temperature` instead.
+reasoning_effort: medium
+temperature: 0.0
+# DeepSeek caches automatically; prompt_cache_options is not sent.
+prompt_cache_ttl: null
+# Includes reasoning tokens for reasoning models, so keep generous headroom.
+max_output_tokens: 2048
+# Upper bound used for worst-case cost estimates; larger requests are rejected.
+max_input_tokens: 2000
+max_retries: 2
+retry_backoff_s: 1.0
+timeout_s: 60.0
+budget:
+  max_budget_usd: 10.0        # absolute project ceiling
+  safety_threshold_usd: 8.0   # requests are blocked beyond this; must be <= ceiling

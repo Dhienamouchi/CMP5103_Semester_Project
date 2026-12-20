@@ -72,12 +72,13 @@ def load_pilot(pilot_path: str | Path, dataset_cfg: DatasetConfig) -> Pilot:
 
 def run_pilot(config_dir: str | Path, experiment_id: str, *, method: Method | None = None,
               puzzle_ids: tuple[str, ...] | None = None, sdk_client: Any = None,
-              out_dir: str | Path | None = None) -> Path:
+              out_dir: str | Path | None = None, repetition: int | None = None,
+              api_file: str = "api.yaml") -> Path:
     """Run the IO pilot and return the raw results file. Paid unless `sdk_client` is a fake."""
     if sdk_client is not None and out_dir is None:
         raise ConfigError("a fake SDK needs its own out_dir, so it cannot touch the real outputs")
     cfg_dir = Path(config_dir)
-    api = load_api_config(cfg_dir / "api.yaml")
+    api = load_api_config(cfg_dir / api_file)
     pricing = load_pricing_config(cfg_dir / "pricing.yaml")
     exp = load_experiment_config(cfg_dir / "experiment.yaml")
     dataset = load_dataset_config(cfg_dir / "dataset.yaml")
@@ -99,7 +100,7 @@ def run_pilot(config_dir: str | Path, experiment_id: str, *, method: Method | No
     guard = BudgetGuard(tracker, api.safety_threshold_usd, api.max_budget_usd)
     client = OpenAIClient(method_cfg, pricing, ResponseCache(out / "cache" if out else exp.cache_dir),
                           tracker, guard, sdk_client=sdk_client)
-    spec = RunSpec(experiment_id, method.name, ids, method_cfg, pilot.repetition,
-                   pilot.seed, method.prompt_version)
+    spec = RunSpec(experiment_id, method.name, ids, method_cfg,
+                   pilot.repetition if repetition is None else repetition, pilot.seed, method.prompt_version)
     run(spec, method, load_puzzles(dataset.puzzles_path), client, raw_path)
     return raw_path

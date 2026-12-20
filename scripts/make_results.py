@@ -12,6 +12,7 @@ from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from tot_game24.reporting.lenient import lenient
 from tot_game24.api.cost_tracker import CostTracker
 from tot_game24.config import load_dataset_config
 from tot_game24.experiments.pilot import load_pilot
@@ -26,17 +27,6 @@ GROUPS = {"IO": r"io-pilot-02", "CoT": r"cot-01|cot-fill-\d+", "ToT b=1": r"tot-
           "ToT b=5": r"tot-b5-\d+"}
 PAPER = {"IO": "7.3%", "CoT": "4.0%", "ToT b=1": "45%", "ToT b=5": "74%"}
 BANDS = ("hard", "medium", "easy")
-
-
-def lenient(text: str) -> str:
-    """Sensitivity check only: the LAST four-number expression in a reply, after undoing Markdown
-    and typographic operators. It never searches for a correct one."""
-    for a, b in (("**", ""), ("\\times", "*"), ("\u00d7", "*"), ("\u00f7", "/"), ("\u2212", "-"),
-                 ("\u2013", "-"), ("\\div", "/")):
-        text = text.replace(a, b)
-    found = [m.strip() for m in re.findall(r"[0-9(][0-9+\-*/() ]*[0-9)]", text)]
-    found = [m for m in found if len(re.findall(r"\d+", m)) == 4]
-    return found[-1] if found else ""
 
 
 def add_live_runs(live: Path, data: Path) -> None:

@@ -16,3 +16,18 @@ models:
     verified_on: "2026-12-18"
     source_url: https://developers.openai.com/api/docs/pricing
     model_docs_url: https://developers.openai.com/api/docs/models/gpt-6-luna.md
+  # Peak rates (off-peak is half), so the budget guard never underestimates.
+  - provider: openai    # the adapter name, not the vendor
+    model: deepseek-flash
+    input_usd_per_million_tokens: 0.30
+    output_usd_per_million_tokens: 1.20
+    cached_input_usd_per_million_tokens: 0.006
+    verified_on: "2026-12-20"
+    source_url: https://api-docs.deepseek.com/quick_start/pricing
+  - provider: openai    # the adapter name, not the vendor
+    model: deepseek-v4-pro
+    input_usd_per_million_tokens: 1.32
+    output_usd_per_million_tokens: 3.96
+    cached_input_usd_per_million_tokens: 0.044
+    verified_on: "2026-12-20"
+    source_url: https://api-docs.deepseek.com/quick_start/pricing

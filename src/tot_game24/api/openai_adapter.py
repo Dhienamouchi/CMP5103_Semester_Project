@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import re
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -20,17 +21,23 @@ from tot_game24.api.schemas import LLMRequest, LLMResponse, ProviderError, Usage
 PROVIDER = "openai"
 KEY_VAR = "OPENAI_API_KEY"
 _PLACEHOLDER = "your-api-key-here"
+DEEPSEEK_URL = "https://api.deepseek.com"
+
+
+def key_var(base_url: str | None) -> str:
+    """Each endpoint has its own key, so one vendor never receives another's."""
+    return "DEEPSEEK_API_KEY" if base_url == DEEPSEEK_URL else KEY_VAR
 
 
 class MissingApiKey(RuntimeError):
     pass
 
 
-def load_api_key(env_file: str | Path = ".env") -> str:
+def load_api_key(env_file: str | Path = ".env", var: str = KEY_VAR) -> str:
     """Environment variable first, then the .env file. Never echoes the value."""
-    key = os.environ.get(KEY_VAR) or (dotenv_values(env_file).get(KEY_VAR) if Path(env_file).exists() else None)
+    key = os.environ.get(var) or (dotenv_values(env_file).get(var) if Path(env_file).exists() else None)
     if not key or not key.strip() or key.strip() == _PLACEHOLDER:
-        raise MissingApiKey(f"{KEY_VAR} is not set. Copy .env.example to .env and set it "
+        raise MissingApiKey(f"{var} is not set. Copy .env.example to .env and set it "
                             "(see README); the value is never printed.")
     return key.strip()
 
@@ -110,7 +117,7 @@ class OpenAIClient(LLMClient):
         if cfg.provider != PROVIDER:
             raise ValueError(f"OpenAIClient needs provider '{PROVIDER}', config has {cfg.provider!r}")
         # SDK retries are disabled: LLMClient retries so every attempt passes the budget guard.
-        self._sdk = sdk_client or openai.OpenAI(api_key=api_key or load_api_key(),
+        self._sdk = sdk_client or openai.OpenAI(api_key=api_key or load_api_key(var=key_var(cfg.base_url)),
                                                 base_url=cfg.base_url, max_retries=0,
                                                 timeout=cfg.timeout_s)
 
@@ -141,7 +148,12 @@ class OpenAIClient(LLMClient):
             r = self._sdk.responses.create(**kwargs)
         except openai.OpenAIError as e:
             raise _safe_error(e, getattr(self._sdk, "api_key", None)) from None  # from None: drop the original (may hold key text)
-        return self._to_response(r, getattr(self._sdk, "api_key", None))
+        response = self._to_response(r, getattr(self._sdk, "api_key", None))
+        u = response.usage
+        if self.cfg.base_url == DEEPSEEK_URL and u and u.cached_tokens is not None:
+            # DeepSeek bills no cache writes and reports none; without the 0 no cost can be computed.
+            response = replace(response, usage=replace(u, cache_write_tokens=0))
+        return response
 
     @staticmethod
     def _to_response(r: Any, secret: str | None = None) -> LLMResponse:

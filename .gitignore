@@ -17,6 +17,7 @@ outputs/cache/*
 outputs/raw/*
 outputs/processed/*
 !outputs/*/.gitkeep
+outputs/dashboard/
 
 # Release archives
 *.zip

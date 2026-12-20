@@ -60,6 +60,32 @@ Without `--confirm` nothing is sent. An experiment ID cannot be used twice. ToT 
 measured) to need from about 60 (b=1) to a few hundred (b=5) requests per puzzle, so check your
 account's request limits first. `make_results.py` is offline and works from the committed `results/data/`.
 
+## ToT Lab (local dashboard)
+
+A browser view of the experiments above. It runs them through the same `run_pilot` code as the CLI.
+
+```powershell
+python -m pip install --require-hashes -r requirements.lock
+python -m pip install --no-deps -e .
+python -m tot_game24.web            # from the repository root; then open http://127.0.0.1:8000
+```
+
+Viewing sends nothing. Starting an experiment sends **paid** requests with the key in `.env`, after a confirmation
+box, under the same budget guard and cost ledger as the CLI.
+
+- It reads `outputs/raw/` (results and ledger), not `results/`. A fresh clone therefore starts empty, with nothing
+  counted against the budget.
+- Launch details and logs are written to `outputs/dashboard/` (ignored by git).
+- Models: `gpt-6-luna` (default), `deepseek-flash` or `deepseek-v4-pro` (`configs/api_deepseek*.yaml`; DeepSeek needs
+  `DEEPSEEK_API_KEY`). All count against the same budget. The CLI uses `api.yaml` only.
+- Available: `io`, `cot`, `tot_bfs` on the 10 frozen pilot puzzles; 1 to 5 repetitions. `cot_sc` is not implemented.
+  Reasoning effort is fixed by the methods.
+- One experiment runs at a time. Do not run a CLI experiment or a second server alongside it: the budget guard does
+  not see another process's spending while running.
+- **Stop run** (or Ctrl+C) lets the request in flight finish, with any retries, and sends nothing more. An unfinished
+  puzzle is left not evaluated, and nothing resumes on restart.
+- ToT has no total cost estimate, because its number of calls depends on the replies.
+
 ## Repository structure
 
 ```text
@@ -86,7 +112,7 @@ outputs/        cache/, raw/, processed/ (contents git-ignored)
 
 ## Requirements
 
-Windows 11, PowerShell, Python 3.11+ (developed and tested on 3.13). Runtime dependencies: PyYAML, openai (official SDK) and python-dotenv; dev: pytest. Direct versions are pinned in `pyproject.toml`; `requirements.lock` pins the full transitive set with hashes (runtime + dev, resolved for Python 3.13).
+Windows 11, PowerShell, Python 3.11+ (developed and tested on 3.13). Runtime dependencies: PyYAML, openai (official SDK) and python-dotenv; `ui`: fastapi and uvicorn; dev: pytest, fastapi and uvicorn. Direct versions are pinned in `pyproject.toml`; `requirements.lock` pins the full transitive set with hashes (runtime + dev, resolved for Python 3.13).
 
 > The project lives in a OneDrive folder here; consider excluding `.venv` from sync, or clone outside OneDrive.
 
